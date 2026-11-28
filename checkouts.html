@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turnaround Ledger — KOMOREBI RIDGE.</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<!-- Viva: Configures document metadata, page title, and links the shared editorial stylesheet and Google Fonts.
+     Matches the shared head structure across all multi-page views. -->
+<body>
+
+  <aside class="editorial-top-ticker">
+    <div class="ticker-left"><span class="ticker-dot"></span><span>KOMOREBI RIDGE RYOKAN — TURNAROUND LEDGER &amp; VIP ARRIVAL SCHEDULE</span></div>
+    <div class="ticker-right"><span>AUTUMN PEAK WINDOW: <strong>11:00 AM – 15:00 PM ↗</strong></span><span>HAKONE WESTERN SLOPE</span></div>
+  </aside>
+  <!-- Viva: Top dark ticker displaying the turnaround ledger title and peak cleaning window hours.
+       Provides immediate operational context at the top of the viewport. -->
+
+  <header class="editorial-header">
+    <div class="editorial-nav-container">
+      <a href="index.html" class="brand-wordmark-group"><span class="brand-title-serif">KOMOREBI<span class="brand-dot">.</span></span><span class="brand-kanji-sub">HILLSIDE SANCTUARY</span></a>
+      <nav>
+        <ul class="editorial-nav-links">
+          <li><a href="index.html">Register</a></li>
+          <li class="active"><a href="checkouts.html">Turnarounds</a></li>
+          <li><a href="assignments.html">Attendants</a></li>
+          <li><a href="inspections.html">Audits</a></li>
+          <li><a href="maintenance.html">Conditions</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-nav-right">
+        <span class="nav-heart-count"><span id="ready-rooms-pill" style="font-weight:600;color:var(--status-ready);">7 / 12 Ready</span></span>
+        <a href="index.html" class="nav-text-link"><span>Main Register ↗</span></a>
+        <button class="btn-editorial-enter btn-reset-store" title="Restore Morning Seed Data"><span>Reset Register ↗</span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Viva: Sticky navigation bar marking Turnarounds as active and displaying the live Ready-Room counter.
+       Shares the Reset Register control so staff can restore seed data from any page. -->
+
+  <section class="editorial-meta-strip">
+    <div class="meta-strip-inner"><span>TURNAROUND SCHEDULE NO. 04 / 2026</span><span>DEPARTURE LOG &amp; ARRIVAL SYNCHRONIZATION</span></div>
+  </section>
+  <!-- Viva: Sub-header issue strip labeling this view as Turnaround Schedule No. 04 / 2026.
+       Maintains visual continuity with the main Register dashboard. -->
+
+  <div class="ghibli-backdrop-container" aria-hidden="true">
+    <div class="ghibli-sky"></div>
+    <svg class="cloud-layer cloud-far" viewBox="0 0 2000 300" preserveAspectRatio="none"><path d="M0,180 Q140,90 280,160 Q420,70 560,170 Q700,100 840,160 Q980,90 1120,180 Q1260,80 1400,160 Q1540,90 1680,180 Q1820,70 1960,160 L2000,300 L0,300 Z" fill="#E8E2D5"/></svg>
+    <svg class="cloud-layer cloud-mid" viewBox="0 0 2000 300" preserveAspectRatio="none"><path d="M0,200 Q160,110 320,190 Q480,90 640,180 Q800,110 960,200 Q1120,100 1280,190 Q1440,90 1600,180 Q1760,100 1920,200 L2000,300 L0,300 Z" fill="#EFE9DE"/></svg>
+  </div>
+  <canvas id="sakura-canvas" class="sakura-backdrop-canvas"></canvas>
+  <canvas id="sakura-cursor-canvas" class="sakura-cursor-canvas"></canvas>
+  <!-- Viva: Atmospheric sky, drifting SVG clouds, ambient sakura canvas, and interactive cursor trail canvas.
+       Keeps the Ghibli visual atmosphere alive across secondary operational pages. -->
+
+  <main style="max-width:1440px;margin:40px auto 60px;padding:0 36px;">
+    <div style="margin-bottom:36px;border-bottom:1px solid var(--border-dark);padding-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="editorial-eyebrow"><span class="eyebrow-line"></span><span>THE DAILY TURNAROUND MATRIX</span></div>
+        <h1 style="font-family:var(--font-serif);font-size:3.2rem;font-weight:600;line-height:1.1;margin-top:8px;">Morning departures &amp; <em>imminent arrivals.</em></h1>
+        <p style="font-size:1rem;color:var(--ink-secondary);max-width:560px;margin-top:8px;">Calculated priority turnarounds. Ordered by arrival urgency, VIP precedence, and bespoke tea ceremony setup.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);text-align:right;">
+        <div>PEAK CLEANING WINDOW: <strong>11:00 – 14:30</strong></div>
+        <div style="margin-top:4px;">RECEPTION SURGE: <strong>15:00 – 17:30</strong></div>
+      </div>
+    </div>
+    <!-- Viva: Editorial page header introducing the daily turnaround matrix and key reception time windows.
+         Balances large serif typography on the left with monospaced schedule metrics on the right. -->
+
+    <div class="editorial-filter-bar">
+      <div class="filter-pills-row">
+        <button class="filter-tab-pill filter-turnaround-btn active" data-filter="all">All Turnarounds (12)</button>
+        <button class="filter-tab-pill filter-turnaround-btn" data-filter="critical">Critical (&lt; 2 hrs)</button>
+        <button class="filter-tab-pill filter-turnaround-btn" data-filter="vip">VIP Precedence</button>
+        <button class="filter-tab-pill filter-turnaround-btn" data-filter="pending">Pending Turnover</button>
+      </div>
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;">Synchronized with Front Desk Reception</span>
+    </div>
+    <div style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;overflow-x:auto;">
+      <table class="editorial-table">
+        <thead>
+          <tr><th>Suite &amp; Wing</th><th>Departure Log</th><th>Next Arrival (ETA)</th><th>Bespoke Requests &amp; Tea Protocol</th><th>Housekeeping Status</th><th>Urgency</th><th>Dossier</th></tr>
+        </thead>
+        <tbody id="turnaround-table-body"></tbody>
+      </table>
+    </div>
+    <!-- Viva: Filter toolbar and responsive table displaying departures, incoming VIPs, special requests, and urgency.
+         app.js sorts and injects rows into #turnaround-table-body and opens the modal on row click. -->
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div><span>KOMOREBI RIDGE RYOKAN</span> — <span>HAKONE WESTERN SLOPE, KANAGAWA</span></div>
+      <div><span>AN INDEPENDENT REGISTER OF INNKEEPING &amp; TATAMI CARE</span></div>
+      <div><span>ISSUE NO. 04 / 2026</span></div>
+    </div>
+  </footer>
+  <!-- Viva: Shared editorial footer providing inn branding and issue metadata at the bottom of the page.
+       Consistent layout across all five HTML documents. -->
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Viva: Loads the data store, visual effects, sakura animations, and application controller in sequence.
+       Enables live synchronization with changes made on any other page via LocalStorage. -->
+</body>
+</html>

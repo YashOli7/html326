@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendants &amp; Assignments — KOMOREBI RIDGE.</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<!-- Viva: Sets page title, UTF-8 charset, viewport rules, and imports the shared styles and Google Fonts.
+     Prepares the DOM for the housekeeping staff roster and cleaning workspace. -->
+<body>
+
+  <aside class="editorial-top-ticker">
+    <div class="ticker-left"><span class="ticker-dot"></span><span>KOMOREBI RIDGE RYOKAN — HOUSEKEEPING ROSTER &amp; ARTISAN ALLOCATION</span></div>
+    <div class="ticker-right"><span>ON DUTY TODAY: <strong>5 CRAFTSPEOPLE ↗</strong></span><span>HAKONE WESTERN SLOPE</span></div>
+  </aside>
+  <!-- Viva: Top ticker bar highlighting the 5 active housekeeping craftspeople on duty today.
+       Consistent dark framing strip across all pages. -->
+
+  <header class="editorial-header">
+    <div class="editorial-nav-container">
+      <a href="index.html" class="brand-wordmark-group"><span class="brand-title-serif">KOMOREBI<span class="brand-dot">.</span></span><span class="brand-kanji-sub">HILLSIDE SANCTUARY</span></a>
+      <nav>
+        <ul class="editorial-nav-links">
+          <li><a href="index.html">Register</a></li>
+          <li><a href="checkouts.html">Turnarounds</a></li>
+          <li class="active"><a href="assignments.html">Attendants</a></li>
+          <li><a href="inspections.html">Audits</a></li>
+          <li><a href="maintenance.html">Conditions</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-nav-right">
+        <span class="nav-heart-count"><span id="ready-rooms-pill" style="font-weight:600;color:var(--status-ready);">7 / 12 Ready</span></span>
+        <a href="index.html" class="nav-text-link"><span>Main Register ↗</span></a>
+        <button class="btn-editorial-enter btn-reset-store" title="Restore Morning Seed Data"><span>Reset Register ↗</span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Viva: Sticky navigation bar marking Attendants as active and rendering the live Ready-Room counter.
+       Links back to the Main Register and provides the Reset Register button. -->
+
+  <section class="editorial-meta-strip">
+    <div class="meta-strip-inner"><span>HOUSEKEEPING MONOGRAPH NO. 04 / 2026</span><span>TATAMI ARTISANS, BATH RESTORERS &amp; PROTOCOL DIRECTORY</span></div>
+  </section>
+  <!-- Viva: Editorial metadata rule categorizing this page as the Housekeeping Monograph and Protocol Directory.
+       Separates the sticky header from the main workspace. -->
+
+  <div class="ghibli-backdrop-container" aria-hidden="true"><div class="ghibli-sky"></div></div>
+  <canvas id="sakura-canvas" class="sakura-backdrop-canvas"></canvas>
+  <canvas id="sakura-cursor-canvas" class="sakura-cursor-canvas"></canvas>
+  <!-- Viva: Renders the warm sky backdrop, ambient falling sakura petals, and smooth foreground cursor trail.
+       All three layers use pointer-events: none so checklist clicks remain responsive. -->
+
+  <main style="max-width:1440px;margin:40px auto 60px;padding:0 36px;">
+    <div style="margin-bottom:36px;border-bottom:1px solid var(--border-dark);padding-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="editorial-eyebrow"><span class="eyebrow-line"></span><span>HOUSEKEEPING GUILD &amp; WORKLOAD ALLOCATION</span></div>
+        <h1 style="font-family:var(--font-serif);font-size:3.2rem;font-weight:600;line-height:1.1;margin-top:8px;">The artisans of <em>quiet care.</em></h1>
+        <p style="font-size:1rem;color:var(--ink-secondary);max-width:580px;margin-top:8px;">Room attendants, bath woodworkers, and turnaround specialists preserving the fragrance of fresh rush-grass and the gleam of Hinoki cypress.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);text-align:right;">
+        <div>CHIEF SUPERVISOR: <strong>REN OGATA</strong></div>
+        <div style="margin-top:4px;">SHIFT DURATION: <strong>07:00 – 16:30</strong></div>
+      </div>
+    </div>
+    <!-- Viva: Page title block introducing the housekeeping guild, shift hours, and Chief Supervisor Ren Ogata.
+         Anchored by a full-width dark hairline rule. -->
+
+    <div style="margin-bottom:48px;">
+      <div style="font-family:var(--font-mono);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:18px;">[ GUILD ROSTER &amp; ACTIVE DEPLOYMENT ]</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:24px;" id="staff-roster-grid"></div>
+    </div>
+    <!-- Viva: Responsive grid container (#staff-roster-grid) displaying all 5 housekeeping staff cards.
+         app.js updates each card dynamically with active suite locations and workload counts. -->
+
+    <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:36px;">
+      <section style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;padding:24px;">
+        <div style="border-bottom:1px solid var(--border-dark);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;">
+          <h3 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:600;">Unassigned Turnover Queue</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);text-transform:uppercase;">Pending Allocation</span>
+        </div>
+        <div id="unassigned-rooms-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+      <section style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;padding:24px;">
+        <div style="border-bottom:1px solid var(--border-dark);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;">
+          <h3 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:600;">Traditional 6-Step Cleaning Protocol</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-bronze);text-transform:uppercase;font-weight:600;">Active Session</span>
+        </div>
+        <div id="attendant-cleaning-workspace"></div>
+      </section>
+    </div>
+    <!-- Viva: Two-column interactive workspace pairing unassigned dirty rooms on the left with the 6-step cleaning simulator on the right.
+         Allows assigning attendants and submitting completed rooms directly to the supervisor audit queue. -->
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div><span>KOMOREBI RIDGE RYOKAN</span> — <span>HAKONE WESTERN SLOPE, KANAGAWA</span></div>
+      <div><span>AN INDEPENDENT REGISTER OF INNKEEPING &amp; TATAMI CARE</span></div>
+      <div><span>ISSUE NO. 04 / 2026</span></div>
+    </div>
+  </footer>
+  <!-- Viva: Shared editorial footer preserving consistent branding across the application.
+       Displays the inn name, location, and register issue number. -->
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Viva: Loads core store, interactive glass sheen, sakura canvas engine, and page controller.
+       Initializes the assignments view automatically based on the URL filename. -->
+</body>
+</html>

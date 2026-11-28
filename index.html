@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOMOREBI RIDGE. — An Independent Edit of Rare Sanctuaries</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<!-- Viva: Configures UTF-8 encoding, responsive viewport scaling, and links the main CSS design system.
+     Preconnects to Google Fonts so Shippori Mincho, Cormorant Garamond, and Plus Jakarta Sans load fast. -->
+<body>
+
+  <aside class="editorial-top-ticker">
+    <div class="ticker-left"><span class="ticker-dot"></span><span>KOMOREBI RIDGE RYOKAN — AN INDEPENDENT REGISTER OF INNKEEPING</span></div>
+    <div class="ticker-right"><span>WHERE MINDFUL TRADITION MEETS <strong>WHITE-GLOVE READINESS ↗</strong></span><span>HAKONE ELEVATION: <strong>840M</strong></span></div>
+  </aside>
+  <!-- Viva: Slim dark top ticker displaying the inn's live operational status indicator and elevation.
+       Establishes the editorial luxury magazine aesthetic across the top edge of the page. -->
+
+  <header class="editorial-header">
+    <div class="editorial-nav-container">
+      <a href="index.html" class="brand-wordmark-group">
+        <span class="brand-title-serif">KOMOREBI<span class="brand-dot">.</span></span>
+        <span class="brand-kanji-sub">HILLSIDE SANCTUARY</span>
+      </a>
+      <nav>
+        <ul class="editorial-nav-links">
+          <li class="active"><a href="index.html">Register</a></li>
+          <li><a href="checkouts.html">Turnarounds</a></li>
+          <li><a href="assignments.html">Attendants</a></li>
+          <li><a href="inspections.html">Audits</a></li>
+          <li><a href="maintenance.html">Conditions</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-nav-right">
+        <span class="nav-heart-count"><span id="ready-rooms-pill" style="font-weight:600;color:var(--status-ready);">7 / 12 Ready</span></span>
+        <a href="checkouts.html" class="nav-text-link"><span>Priority Queue ↗</span></a>
+        <button class="btn-editorial-enter btn-reset-store" title="Restore Morning Seed Data"><span>Reset Register ↗</span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Viva: Sticky frosted-glass header connecting all five pages with an active tab indicator.
+       Includes the live #ready-rooms-pill counter and the Reset Register button wired to RyokanStore. -->
+
+  <section class="editorial-meta-strip">
+    <div class="meta-strip-inner"><span>AUTUMN REGISTER NO. 04 / 2026</span><span>AN INDEPENDENT EDIT OF RARE SANCTUARIES & TATAMI SUITES</span></div>
+  </section>
+  <!-- Viva: Horizontal editorial issue rule separating the navigation bar from the main hero section.
+       Mimics architectural catalog metadata for the Komorebi Ridge Ryokan register. -->
+
+  <div class="ghibli-backdrop-container" aria-hidden="true">
+    <div class="ghibli-sky"></div>
+    <svg class="cloud-layer cloud-far" viewBox="0 0 2000 300" preserveAspectRatio="none"><path d="M0,180 Q140,90 280,160 Q420,70 560,170 Q700,100 840,160 Q980,90 1120,180 Q1260,80 1400,160 Q1540,90 1680,180 Q1820,70 1960,160 L2000,300 L0,300 Z" fill="#E8E2D5"/></svg>
+    <svg class="cloud-layer cloud-mid" viewBox="0 0 2000 300" preserveAspectRatio="none"><path d="M0,200 Q160,110 320,190 Q480,90 640,180 Q800,110 960,200 Q1120,100 1280,190 Q1440,90 1600,180 Q1760,100 1920,200 L2000,300 L0,300 Z" fill="#EFE9DE"/></svg>
+  </div>
+  <canvas id="sakura-canvas" class="sakura-backdrop-canvas"></canvas>
+  <canvas id="sakura-cursor-canvas" class="sakura-cursor-canvas"></canvas>
+  <!-- Viva: Multi-layer atmospheric backdrop combining painterly CSS sky, drifting SVG clouds, and two HTML5 canvases.
+       #sakura-canvas renders ambient falling petals behind cards while #sakura-cursor-canvas renders the pointer trail on top. -->
+
+  <main>
+    <section class="editorial-hero-section">
+      <div class="hero-statement-column">
+        <div class="editorial-eyebrow"><span class="eyebrow-line"></span><span>KOMOREBI RIDGE / A CONSIDERED SANCTUARY</span></div>
+        <h1 class="editorial-headline">The art of<br>hospitality lives<br>in the <em>details.</em></h1>
+        <p class="editorial-lead-paragraph">Discover authentic Japanese suites, considered tatami care, private cedar rotenburo baths, and morning turnarounds shaped by mindful hospitality.</p>
+        <div class="hero-actions-row">
+          <a href="#register-catalog" class="btn-solid-dark"><span>Explore register</span><span>↗</span></a>
+          <a href="checkouts.html" class="link-underlined-editorial">Discover turnovers</a>
+        </div>
+        <div class="editorial-manifesto-stamp"><span class="stamp-asterisk">✳</span><div><strong>Curated with patience.</strong><br>Presented with intention across Mount Hakone.</div></div>
+      </div>
+      <!-- Viva: Left hero column featuring the editorial serif headline, sanctuary philosophy, and primary navigation CTAs.
+           Emphasizes the closing word "details." using the warm-bronze italic typography rule. -->
+
+      <div class="hero-figure-column">
+        <div class="editorial-figure-frame">
+          <div class="fig-caption-tag">FIG. 001 / THE ART OF READINESS</div>
+          <div class="vertical-side-label">THE CURRENT EDIT / 01</div>
+          <div class="figure-visual-stage"><img src="assets/suite-305-hinoki-master.jpg" alt="Suite 305 — Hinoki Master" class="figure-photo"></div>
+          <div class="figure-meta-dossier">
+            <div class="fig-room-header">
+              <div><span class="fig-room-title">Suite 305 — Hinoki Master</span></div>
+              <span class="editorial-status-pill status-inspecting">Under Supervisor Audit</span>
+            </div>
+            <div class="fig-details-grid">
+              <div class="fig-detail-item"><span class="fig-detail-label">Next Arriving VIP</span><span class="fig-detail-val">Lord Tachibana &amp; Entourage</span></div>
+              <div class="fig-detail-item"><span class="fig-detail-label">Reception ETA</span><span class="fig-detail-val">14:00 (VIP Early Reception)</span></div>
+              <div class="fig-detail-item"><span class="fig-detail-label">Attendants Assigned</span><span class="fig-detail-val">Ren Ogata &amp; Sora Hayashi</span></div>
+              <div class="fig-detail-item"><span class="fig-detail-label">Audit Protocol</span><span class="fig-detail-val">Step 5 of 6 (Gold Leaf Wagashi)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Viva: Right hero column displaying the framed Suite 305 photograph and live VIP readiness dossier.
+           Matches the editorial auction-house layout with a rotated side label and status seal. -->
+    </section>
+
+    <section class="editorial-catalog-wrapper" id="register-catalog">
+      <div class="catalog-section-header">
+        <h2 class="catalog-title"><span>The Ryokan Register</span><span class="catalog-count-badge">[ 12 SUITES RECORDED ]</span></h2>
+        <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);letter-spacing:0.08em;text-transform:uppercase;">MOUNT HAKONE SLOPE • 4 WINGS MONITORED</div>
+      </div>
+      <div class="editorial-filter-bar">
+        <div class="filter-pills-row">
+          <button class="filter-tab-pill filter-status-btn active" data-filter="all">All Suites (12)</button>
+          <button class="filter-tab-pill filter-status-btn" data-filter="ready">Ready (7)</button>
+          <button class="filter-tab-pill filter-status-btn" data-filter="cleaning">Cleaning (2)</button>
+          <button class="filter-tab-pill filter-status-btn" data-filter="inspecting">Audit Queue (2)</button>
+          <button class="filter-tab-pill filter-status-btn" data-filter="dirty">Needs Turnover (1)</button>
+          <button class="filter-tab-pill filter-status-btn" data-filter="maintenance">Maintenance (1)</button>
+        </div>
+        <div class="editorial-search-box">
+          <img src="assets/sakura-icon.png" alt="Komorebi Sakura Blossom" class="search-sakura-icon" id="search-sakura-emblem" title="Komorebi Ridge Ryokan">
+          <input type="text" id="room-search-input" class="search-input-animated" autocomplete="off" spellcheck="false" placeholder="Komorebi Ridge Ryokan">
+          <span class="search-shortcut-pill">⌘K</span>
+        </div>
+      </div>
+      <div class="editorial-room-grid" id="rooms-grid-container"></div>
+    </section>
+    <!-- Viva: Houses the Ryokan Register filter pills, animated sakura typewriter search bar, and suite card grid.
+         #rooms-grid-container is populated dynamically by app.js with vintage sakura washi suite cards. -->
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div><span>KOMOREBI RIDGE RYOKAN</span> — <span>HAKONE WESTERN SLOPE, KANAGAWA</span></div>
+      <div><span>AN INDEPENDENT REGISTER OF INNKEEPING & TATAMI CARE</span></div>
+      <div><span>ISSUE NO. 04 / 2026</span></div>
+    </div>
+  </footer>
+  <!-- Viva: Editorial footer anchoring the page with inn location, purpose statement, and issue number.
+       Consistent across all five pages of the application. -->
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Viva: Loads scripts in dependency order: data store first, visual engines next, and app controller last.
+       Zero external frameworks are used; everything runs in pure Vanilla JavaScript. -->
+</body>
+</html>

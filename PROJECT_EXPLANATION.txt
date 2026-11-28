@@ -1,0 +1,506 @@
+================================================================================
+   KOMOREBI RIDGE RYOKAN
+   HOUSEKEEPING COORDINATION SYSTEM — COMPLETE PROJECT EXPLANATION
+================================================================================
+
+Written in Plain, Simple English.
+File Location: /Users/yasholi/Desktop/work/projects/PROJECT_EXPLANATION.txt
+
+
+--------------------------------------------------------------------------------
+1. WHAT IS THIS PROJECT?
+--------------------------------------------------------------------------------
+This project is a website made for a luxury Japanese hillside inn (called a 
+"Ryokan") named "Komorebi Ridge Ryokan" located in Mount Hakone, Japan.
+
+In a hotel or inn, rooms get dirty when guests leave, cleaners must clean them, 
+supervisors must check them, and maintenance workers must fix broken items before 
+new guests arrive.
+
+This application is a digital management board that lets the hotel staff:
+  1. See which rooms are ready for new guests.
+  2. See which rooms are currently being cleaned.
+  3. Assign cleaners to rooms.
+  4. Follow a traditional 6-step cleaning checklist.
+  5. Inspect rooms using a white-glove quality checklist before letting guests in.
+  6. Report broken items (like a leaking onsen tub) and pause room bookings.
+  7. Keep track of VIP arrivals and special requests (like special green tea).
+
+The design is styled like a high-end luxury editorial magazine (inspired by 
+"The Vault" auction house) with warm paper colors, elegant serif fonts, and 
+gentle falling cherry blossom petals in the background.
+
+
+--------------------------------------------------------------------------------
+2. HOW IS THE PROJECT BUILT? (NO COMPLEX TOOLS)
+--------------------------------------------------------------------------------
+This project does NOT use any heavy frameworks like React, Vue, or Tailwind.
+It is built with pure, clean, handcrafted web code:
+  - Pure HTML5 (for the pages and structure)
+  - Pure CSS3 (for the magazine-like styling and layout)
+  - Pure Vanilla JavaScript (for all buttons, clicks, checklists, and memory)
+  - Viva-Ready Code Structure: Every HTML, CSS, and JS file is streamlined 
+    for brevity (~2,100 total lines) and includes a 2-line "Viva:" comment 
+    after every block of code explaining what it does and how it works.
+
+Everything saves in your web browser's memory ("LocalStorage"). That means if 
+you check off a task or change a room status, it stays saved even if you 
+refresh the page or close your browser!
+
+
+--------------------------------------------------------------------------------
+3. LIST OF ALL FILES IN THIS PROJECT
+--------------------------------------------------------------------------------
+
+HTML Files (The 5 Web Pages):
+  1. index.html
+     -> The Main Dashboard (The "Ryokan Register"). Shows the big headline, 
+        the photo of Suite 305, the live room counter, and the directory of all 
+        12 suites.
+  2. checkouts.html
+     -> The Turnaround Page. Shows which guests are leaving, which guests are 
+        arriving next, what time they arrive, and who is a VIP.
+  3. assignments.html
+     -> The Cleaning Staff Page. Shows the 5 cleaners, their jobs, which rooms 
+        they are cleaning, and has an interactive 6-step cleaning checklist.
+  4. inspections.html
+     -> The Quality Audit Page. Where the head supervisor checks rooms and 
+        clicks "Approve to Ready" or "Flag Defect".
+  5. maintenance.html
+     -> The Repairs Page. Where staff reports broken items (like a torn paper 
+        door or a slow drain) and workers mark them as fixed.
+
+Styling File:
+  6. css/styles.css
+     -> Contains all the colors, fonts, margins, lines, buttons, and animations. 
+        It makes the entire website look like a luxury magazine.
+
+JavaScript Files (The Logic & Interactivity):
+  7. js/data.js
+     -> The Brain & Storage. Uses compact factory helpers (makeRoom, 
+        buildChecklist, buildAudit) to hold all 12 rooms, 5 staff, and 
+        checklists, and automatically saves everything to localStorage.
+  8. js/app.js
+     -> The Engine. Uses shared helpers (STATUS_MAP, $, renderChecklist) to 
+        connect all buttons, filters, typewriter search, and popups across all 5 pages.
+  9. js/sakura.js
+     -> The Animation Engine. Draws 40 ambient falling cherry blossom petals 
+        in the background AND a smooth, distance-interpolated cursor trail of 
+        sakura petals, young green leaves, and stardust sparkles on top.
+  10. js/liquid-glass.js
+      -> The Interactive Shine. Makes cards react slightly when your mouse 
+         moves over them with a soft light sheen.
+
+Assets:
+  11. assets/suite-305-hinoki-master.jpg
+      -> The authentic high-resolution photograph of Suite 305 used on the 
+         homepage hero card and in the room detail popup.
+  12. assets/sakura-icon.png
+      -> The hand-drawn pink sakura blossom emblem in the search bar.
+  13. assets/washi-sakura-card-bg.jpg
+      -> The vintage botanical watercolor cherry blossom stationery parchment 
+         texture used as the background and framing for all suite cards.
+
+
+--------------------------------------------------------------------------------
+4. EVERY SINGLE FEATURE EXPLAINED IN DETAIL
+--------------------------------------------------------------------------------
+
+FEATURE 1: The Top Black Ticker Bar
+- At the very top of every page, there is a slim, elegant black bar.
+- It displays a glowing green dot, the inn's name, the mountain elevation 
+  (840M), and the message: "Where mindful tradition meets white-glove readiness".
+
+FEATURE 2: The Main Navigation Bar & Live Counter
+- The navigation bar lets you move between the 5 pages with one click:
+  - "Register" (Homepage)
+  - "Turnarounds" (Checkouts & Arrivals)
+  - "Attendants" (Staff assignments)
+  - "Audits" (Supervisor inspections)
+  - "Conditions" (Maintenance & repairs)
+- Live Counter: A pill that shows how many rooms are 100% ready (e.g. "4 / 12 Ready (33%)").
+  As soon as you clean and approve a room, this number updates immediately!
+- Reset Button: A button labeled "Reset Register ↗". If you click it, it resets 
+  all data back to the clean morning demo state.
+
+FEATURE 3: The Sub-Header Rule (Magazine Issue Tag)
+- A thin strip that reads: "AUTUMN REGISTER NO. 04 / 2026 — AN INDEPENDENT EDIT 
+  OF RARE SANCTUARIES & TATAMI SUITES". This gives it an authentic publication feel.
+
+FEATURE 4: The Hero Section (Matching "The Vault" Reference)
+- Left Side:
+  - Small line and tag: "— KOMOREBI RIDGE / A CONSIDERED SANCTUARY"
+  - Huge elegant headline: "The art of hospitality lives in the details."
+    (The word "details." is written in a graceful, warm-gold italic font).
+  - A short paragraph describing the inn's philosophy of peaceful hospitality.
+  - Buttons: "Explore register ↗" (scrolls down to the rooms) and 
+    "Discover turnovers" (takes you to checkouts).
+  - Little star mark at the bottom: "✳ Curated with patience. Presented with intention."
+- Right Side:
+  - A luxury framed card with a small tag: "FIG. 001 / THE ART OF READINESS".
+  - A vertical label on the right side: "THE CURRENT REGISTER / 01".
+  - Your real photo of Suite 305 (Hinoki Master Suite) showing the wooden 
+    ceiling, paper sliding doors, stone garden wall, and warm lighting.
+  - An information card underneath the photo showing that Lord Tachibana (a VIP) 
+    is arriving today at 14:00, and supervisor Ren Ogata is auditing the room.
+
+FEATURE 5: The Room Directory & Vintage Sakura Washi Cards (The 12 Ryokan Suites)
+- Instead of plain, generic web boxes, every suite card is designed like an authentic 
+  vintage Japanese letterpress stationery parchment:
+  - Botanical Sakura Artwork: Handcrafted watercolor cherry blossom blooms, 
+    branches, and soft buds frame the corners and borders (from your provided art).
+  - Aged Manuscript Texture: Warm tea-stained linen paper grain with faint horizontal 
+    manuscript script lines in the background.
+  - Antique Double-Line Framing: Ruled inner framing border with soft aged corners.
+  - Ink Typography: Deep Sumi ink headings and cedar wood accents.
+  - Japanese Hanko Status Seals: Muted watercolor status badges with tactile borders.
+  - Translucent Mulberry Note Slip: Highlights incoming guest name, ETA, and VIP status.
+  - Turnover Progress Bar & Attendant Signature line.
+- The inn has 12 unique suites split across 4 wings:
+  - 101 Cedar Whisper (1F East Garden Wing)
+  - 102 Moss Courtyard (1F East Garden Wing)
+  - 103 Stream Pavilion (1F East Garden Wing)
+  - 201 Sakura Canopy (2F West Pavilion)
+  - 202 Pine Shadow (2F West Pavilion)
+  - 203 Mountain Spring (2F West Pavilion)
+  - 204 Cloud Pavilion (2F West Pavilion)
+  - 301 Lantern Loft (3F Upper Ridge)
+  - 302 Bamboo Mist (3F Upper Ridge)
+  - 305 Hinoki Suite (3F Upper Ridge — The Master Suite with your photo!)
+  - 308 Starlight Annex (3F Upper Ridge)
+  - 401 Moonlit Onsen Villa (4F Hilltop Sanctuary)
+
+FEATURE 6: Room Statuses (The 5 States a Room Can Have)
+Each room card shows a clear status badge:
+  1. [ Ready ] -> Clean, inspected by supervisor, ready for guest check-in.
+  2. [ Cleaning ] -> A cleaner is currently in the room working.
+  3. [ Inspecting ] -> Cleaning is finished; waiting for supervisor to check.
+  4. [ Needs Turnover ] -> Guest has left; room is dirty and needs cleaning.
+  5. [ Maintenance Hold ] -> Something is broken; room cannot be used yet.
+
+FEATURE 7: Quick Filters & Animated Sakura Search Bar
+- On the dashboard, you can click filter buttons to only see rooms that are:
+  "All Suites", "Ready", "Cleaning", "Audit Queue", "Needs Turnover", or "Maintenance".
+- Animated Project Title in Search Bar: Whenever you open the website, the search 
+  bar automatically types out the project's title and helpful search suggestions 
+  letter-by-letter:
+    "Komorebi Ridge Ryokan"
+    -> "Komorebi Ridge — Search Suites (e.g. 305)"
+    -> "Komorebi Ridge — Search Guests (e.g. Lord Tachibana)"
+    -> "Komorebi Ridge — Search Wings (e.g. East Garden)"
+- Sakura Flower Icon: Features your custom pink five-petal cherry blossom icon 
+  right inside the search bar. The icon gently breathes and spins with a soft glow!
+- Smart Interaction: When you click into the search box or start typing, the animation 
+  pauses instantly so you can search. When you click away, it resumes typing!
+- Keyboard Shortcut: Pressing 'Cmd + K' or 'Ctrl + K' or '/' instantly focuses the 
+  search bar. Filtering happens live as you type.
+
+FEATURE 8: The Room Detail Popup (Modal Dossier)
+- If you click on ANY room card or row anywhere on the website, a popup appears.
+- In this popup, you can:
+  1. See the suite's full details (wing, floor, bed type).
+  2. See the real photo (for Suite 305).
+  3. Change the room's status with a dropdown menu.
+  4. Assign or change which cleaner is responsible for this room.
+  5. See the departing guest name and the arriving guest name.
+  6. Read special guest requests (e.g. "prefers roasted tea", "needs extra futon").
+  7. Check off steps on the 6-step cleaning checklist.
+
+FEATURE 9: The Traditional 6-Step Cleaning Protocol
+In Japanese inns, cleaning is done with great care. Each room has these 6 steps:
+  Step 1: Air out tatami mats & slide open shoji screens.
+  Step 2: Strip futon linens & replace with crisp organic bleached cotton.
+  Step 3: Scrub and oil Hinoki cypress onsen tub with natural citrus balm.
+  Step 4: Replenish ceremonial Uji matcha, fresh wagashi sweets & spring kettle.
+  Step 5: Vacuum rush-grass tatami along the grain & dust cedar beams.
+  Step 6: Set fresh seasonal chabana flower arrangement & pressed yukata robe.
+When a cleaner clicks a step, the progress bar moves (e.g. from 0% to 100%).
+
+FEATURE 10: The Turnaround Matrix Page (checkouts.html)
+- Shows a timeline bar dividing the day:
+  - 10:00 to 11:30 AM: Morning Checkouts
+  - 11:00 AM to 15:00 PM: Peak Cleaning Window
+  - 15:00 to 18:00 PM: Afternoon Arrivals
+- Displays a clean table listing every room sorted by urgency.
+  Rooms where guests arrive soonest or rooms with VIP guests appear at the top.
+
+FEATURE 11: The Housekeeping Roster Page (assignments.html)
+- Shows the 5 staff members and their roles:
+  1. Hana Shimizu -> Senior Attendant, Tatami Care & Flower Arranging.
+  2. Kenji Sato -> Hinoki Wood & Hot Springs Bath Artisan.
+  3. Mei Kurosawa -> Turnaround & Linen Folding Specialist.
+  4. Sora Hayashi -> Junior Attendant (terraces and garden paths).
+  5. Ren Ogata -> Senior Housekeeping Supervisor & Quality Inspector.
+- Unassigned Queue: Shows which dirty rooms don't have a cleaner yet and lets 
+  you assign someone with one click.
+- Attendant Workspace: Lets a cleaner pick a room and check off the 6 cleaning steps. 
+  Once finished, clicking "Submit for White-Glove Supervisor Audit" sends the room 
+  directly to the supervisor!
+
+FEATURE 12: The Supervisor Audit Page (inspections.html)
+- When cleaners finish a room, it appears on this page.
+- Supervisor Ren Ogata selects the room and audits it using a strict 6-point checklist:
+  1. Tatami aroma is fresh; seams free of dust; zero discoloration.
+  2. Hinoki tub immaculate, dry brim, cedar ladle centered on bamboo tray.
+  3. Tea canister sealed, handmade ceramic cups spotless, wagashi fresh.
+  4. Yukata pressed and folded by guest heights with paired indigo obi.
+  5. Shoji lattice slides silently; rice paper pristine without puncture.
+  6. Paper lanterns calibrated to gentle 2200K sunset golden glow.
+- If everything passes: Click "Approve & Release to Ready ↗". The room turns green 
+  and the "Ready" counter goes up!
+- If something is wrong: Click "Flag Defect & Return to Attendant". You can type a 
+  reason (like "tea cups missing") and it sends the room back to cleaning.
+
+FEATURE 13: The Maintenance & Defect Page (maintenance.html)
+- Shows broken or damaged items in the inn.
+- There are already pre-loaded real examples:
+  - Room 302: Hinoki tub overflow drainage seep (Critical — blocks room).
+  - Room 204: Small tear in sliding paper door (Resolved with cherry petal paper).
+  - Room 103: Veranda lantern dimmer flicker (Resolved with new warm LED bulb).
+- Report Defect Form: Staff can fill out a simple form to report a problem:
+  - Pick the room number.
+  - Enter a title (e.g. "Shoji screen stuck").
+  - Choose trade category (Plumbing, Woodwork, Tatami, Electrical, HVAC).
+  - Set severity (Critical, Medium, Low).
+  - Check "Immediately block room status to Maintenance Hold".
+  - Click submit.
+- Fix Workflow: When the repair worker fixes the problem, they click "Mark Repaired 
+  & Release Suite ↗", enter a short note, and the room automatically unblocks!
+
+FEATURE 14: Interactive Falling Sakura Petals & Mouse Cursor Trail (sakura.js)
+- Ambient Drift: About 40 soft pink cherry blossom petals float down the screen 
+  continuously with natural wind sway and depth of field (small distant petals, 
+  medium petals, and large foreground petals).
+- Smooth Mouse Cursor Trail: Whenever you move your mouse across the screen, 
+  a smooth, consistent trail of delicate cherry blossom petals, young spring sakura 
+  leaves, and soft stardust sparkles flutters behind your cursor!
+  - Consistent Spacing: Uses distance interpolation so no matter how fast or 
+    slow you move the cursor, there are no gaps or clumps.
+  - Realistic 3D Motion: The leaves and petals swirl in the wake of your cursor, 
+    tumble in 3D (roll, pitch, and yaw), drift gently with air resistance and 
+    soft gravity, and dissolve gracefully after about 1.2 seconds.
+  - Zero Click Interference: The trail runs on a foreground canvas with 
+    pointer-events disabled, so every button, link, and input stays 100% responsive.
+- Ambient Breeze: Fast mouse sweeps also create a gentle mountain gust that 
+  nudges the background falling petals.
+- Battery Friendly: When you switch tabs or leave the window, the animation 
+  pauses automatically.
+
+FEATURE 15: Tactile Washi Paper & Mouse Shine (liquid-glass.js & styles.css)
+- The entire background has a very faint, real Japanese paper grain texture.
+- When you hover your mouse over the cards, a soft subtle light follows your cursor 
+  and the card tilts by just 1 or 2 degrees to feel like real glass and paper, 
+  while keeping the text 100% sharp and easy to read.
+
+FEATURE 16: Instant Notification Toasts
+- Whenever you make a change (like assigning a cleaner, approving an inspection, 
+  or reporting a repair), a neat little black notification box slides in at the 
+  bottom right to confirm your action, then fades away after 3.5 seconds.
+
+FEATURE 17: Brief, Modular Code & 2-Line Viva Comments
+- All 10 code files (5 HTML, 1 CSS, 4 JS) have been refactored to remove 
+  duplicate boilerplate using shared helper functions (makeRoom, renderChecklist, 
+  drawPetalShape, STATUS_MAP).
+- Every logical block in every file ends with a concise 2-line "Viva:" comment 
+  explaining its purpose and mechanism for easy oral exam presentation.
+
+
+--------------------------------------------------------------------------------
+5. HOW TO RUN AND TEST THIS PROJECT
+--------------------------------------------------------------------------------
+You don't need to install anything or run any build commands!
+
+Simply double-click:
+  /Users/yasholi/Desktop/work/projects/index.html
+or open it in Google Chrome, Safari, Edge, or Firefox.
+
+Try these actions to see the system in action:
+  1. On the homepage, click on Suite 305 to see your real photo and its dossier.
+  2. Click "Turnarounds" in the top bar to see which VIPs are arriving today.
+  3. Click "Attendants", choose a room in the cleaning workspace, check off the 
+     steps, and click "Submit for White-Glove Supervisor Audit".
+  4. Click "Audits", select the room, check off the supervisor items, and click 
+     "Approve & Release to Ready". Notice how the live "Ready" counter goes up!
+  5. Click "Conditions", report a new issue for any room, and see it put on hold.
+  6. At any time, click "Reset Register ↗" in the top right to restore the 
+     clean morning demo data.
+
+
+--------------------------------------------------------------------------------
+6. HTML VIVA QUESTIONS (MOST PROBABLE TEACHER QUESTIONS & SIMPLE ANSWERS)
+--------------------------------------------------------------------------------
+
+Q1. Why did you use semantic HTML5 tags like <aside>, <header>, <nav>, <main>, 
+    <section>, and <footer> instead of just using <div> everywhere?
+Ans: Semantic tags give meaning to the page structure. They make the code much 
+     easier to read for developers, help search engines understand the layout, 
+     and improve accessibility for screen readers.
+
+Q2. Why are there two <canvas> tags (#sakura-canvas and #sakura-cursor-canvas) 
+    in every HTML file?
+Ans: - #sakura-canvas sits in the background (z-index: 2) to draw the slow, 
+       ambient falling cherry blossom petals behind the UI cards.
+     - #sakura-cursor-canvas sits on the very top (z-index: 99999) so the 
+       interactive mouse-trail leaves and petals float smoothly over cards, 
+       tables, and photos.
+
+Q3. Why are all <script> tags placed at the bottom of <body> instead of <head>, 
+    and why are they in that specific order?
+Ans: Placing scripts at the bottom ensures the HTML and CSS load and display 
+     first without blocking the page. The order matters because:
+       1. js/data.js loads first to create window.RyokanStore.
+       2. js/liquid-glass.js & js/sakura.js load visual effects.
+       3. js/app.js loads last because it depends on RyokanStore to render UI.
+
+Q4. What is the purpose of data-* attributes like data-filter="ready" and 
+    data-room-id="101"?
+Ans: Custom data-* attributes let us store extra information directly inside 
+     HTML elements (like which filter a button triggers or which room ID a card 
+     belongs to) so JavaScript can read them cleanly with getAttribute().
+
+Q5. What does aria-hidden="true" on the cloud backdrop and role="dialog" / 
+    aria-modal="true" on the popup modal do?
+Ans: These are ARIA (Accessible Rich Internet Applications) attributes. 
+     aria-hidden="true" tells screen readers to ignore decorative background 
+     clouds, while role="dialog" and aria-modal="true" announce the Suite Dossier 
+     popup properly for assistive technologies.
+
+Q6. Why did you use <link rel="preconnect"> for fonts.googleapis.com?
+Ans: Preconnect tells the browser to establish an early network connection to 
+     Google Fonts before the CSS even requests the font files, which speeds up 
+     loading of 'Shippori Mincho' and 'Plus Jakarta Sans'.
+
+Q7. How does the form in maintenance.html prevent empty submissions?
+Ans: It uses HTML5 built-in validation attributes like `required` on the suite 
+     select, defect title, and textarea, plus a backup JavaScript check in 
+     initMaintenanceForm() before calling store.reportMaintenance().
+
+
+--------------------------------------------------------------------------------
+7. CSS VIVA QUESTIONS (MOST PROBABLE TEACHER QUESTIONS & SIMPLE ANSWERS)
+--------------------------------------------------------------------------------
+
+Q1. Why did you define colors and fonts inside :root { --bg-canvas: ... }?
+Ans: Those are CSS Custom Properties (CSS Variables). Defining them in :root 
+     gives a single source of truth for the entire design system—if we want to 
+     tweak a shade of bronze or serif font, changing it in one place updates 
+     all 5 pages automatically.
+
+Q2. How does the cursor trail canvas (#sakura-cursor-canvas) sit at 
+    z-index: 99999 without blocking mouse clicks on buttons and cards?
+Ans: By setting `pointer-events: none;` on `.sakura-cursor-canvas`. That tells 
+     the browser to ignore the canvas for all mouse clicks, hovers, and text 
+     selections so events pass straight through to the UI underneath.
+
+Q3. How did you create the "Washi Paper" grain texture and the antique 
+    double-line border on the suite cards without extra HTML elements?
+Ans: We used CSS `::before` pseudo-elements:
+     - `body::before` uses an inline SVG `feTurbulence` noise filter at very 
+       low opacity (0.032) to simulate handmade paper texture.
+     - `.editorial-room-card::before` creates an inset 8px inner border over 
+       the botanical sakura background image (`washi-sakura-card-bg.jpg`).
+
+Q4. What is the difference between `position: sticky` (used on .editorial-header) 
+    and `position: fixed` (used on .sakura-canvas and .modal-backdrop)?
+Ans: `position: fixed` removes the element from normal page flow and pins it to 
+     the viewport forever (ideal for backgrounds and full-screen modals). 
+     `position: sticky` keeps the navbar in normal flow below the top ticker, 
+     then sticks it to `top: 0` once the user scrolls past it.
+
+Q5. Explain how `grid-template-columns: repeat(auto-fill, minmax(330px, 1fr))` 
+    works on `.editorial-room-grid`.
+Ans: It creates a fully responsive card grid without needing extra media queries: 
+     the browser automatically fits as many columns as possible that are at 
+     least 330px wide, and stretches them equally (`1fr`) to fill the row.
+
+Q6. When do you use CSS Flexbox vs CSS Grid in this project?
+Ans: - Flexbox is used for 1-dimensional layouts (aligning items in a single 
+       row or column), such as the navbar, filter pill bar, and card headers.
+     - CSS Grid is used for 2-dimensional layouts, such as the hero split 
+       section, the 12-room card grid, and the modal detail columns.
+
+Q7. How did you create the frosted glass blur effect on the header, modal, 
+    and guest dossier slips?
+Ans: Using a semi-transparent background color (e.g., `rgba(255, 253, 248, 0.85)`) 
+     paired with `backdrop-filter: blur(...)`, which blurs whatever imagery or 
+     petals pass behind the element.
+
+Q8. What are `@keyframes` in styles.css used for?
+Ans: `@keyframes` define multi-step CSS animations—specifically `driftClouds` 
+     (slowly scrolling SVG clouds), `sakuraPulseGlow` (gentle pulsing/rotation 
+     of the search bar sakura icon), and `toastFadeIn` (sliding up toasts).
+
+
+--------------------------------------------------------------------------------
+8. JAVASCRIPT VIVA QUESTIONS (MOST PROBABLE TEACHER QUESTIONS & SIMPLE ANSWERS)
+--------------------------------------------------------------------------------
+
+Q1. Why are all JS files wrapped in `(function () { 'use strict'; ... })()` 
+    (or a UMD wrapper)?
+Ans: That is an IIFE (Immediately Invoked Function Expression). It creates a 
+     private scope so helper functions and variables don't leak into the global 
+     `window` object and clash with other files. `'use strict'` catches silent 
+     bugs like undeclared variables.
+
+Q2. How does your website remember room statuses and checked steps even after 
+    refreshing the browser, without using a backend server?
+Ans: In `js/data.js`, the `Store` class saves the entire state object as a JSON 
+     string in the browser's `localStorage` under `komorebi_ryokan_store_v1` 
+     using `JSON.stringify()`, and restores it on page load with `JSON.parse()`.
+
+Q3. How do all 5 pages stay in sync when you make a change (e.g., in another 
+    tab or across pages)?
+Ans: Two ways:
+     1. Every page reads/writes the same `localStorage` key.
+     2. `Store` uses an Observer (Pub-Sub) pattern (`subscribe` & `notify`) plus 
+        a `window.addEventListener('storage', ...)` listener so open tabs also 
+        re-render automatically when storage changes.
+
+Q4. Why did you use `requestAnimationFrame` instead of `setInterval` for the 
+    sakura animation in `js/sakura.js`?
+Ans: `requestAnimationFrame` syncs the canvas redraw with the monitor's refresh 
+     rate (typically 60fps), delivers smoother motion, and automatically pauses 
+     when the tab is inactive—paired with our `visibilitychange` listener to 
+     save CPU and battery.
+
+Q5. How did you make the sakura cursor trail smooth and gap-free even when 
+    the user moves the mouse very quickly?
+Ans: In `SakuraSystem.handlePointer()`, we calculate the Euclidean distance 
+     (`Math.hypot(dx, dy)`) between the previous and current pointer positions. 
+     If the jump is >= 14px (`stepDist`), we interpolate intermediate points 
+     along the line and spawn particles evenly along the trajectory.
+
+Q6. Why did you multiply canvas width/height by `window.devicePixelRatio` 
+    in `handleResize()`?
+Ans: On Retina / High-DPI screens (like Macs), 1 CSS pixel equals 2 physical 
+     pixels. Scaling the internal canvas buffer by `dpr` (capped at 2) and 
+     applying `ctx.setTransform(dpr, ...)` keeps petals and leaves razor-sharp.
+
+Q7. What do `MutationObserver` and `WeakSet` do in `js/liquid-glass.js`?
+Ans: - `MutationObserver` watches `document.body` for newly added cards when 
+       filters or searches re-render the grid, and binds tilt/sheen to them.
+     - `WeakSet` tracks which cards are already bound so we never attach 
+       duplicate event listeners, and allows garbage collection when cards 
+       are removed from the DOM.
+
+Q8. How does `js/app.js` know which page is currently open?
+Ans: In `routePage()` and `refreshActivePage()`, it checks 
+     `window.location.pathname.split('/').pop()` to detect `index.html`, 
+     `checkouts.html`, `assignments.html`, `inspections.html`, or 
+     `maintenance.html`, and runs only the renderer for that active page.
+
+Q9. How does the animated project title in the search bar work without 
+    interfering when the user wants to type?
+Ans: `initSearchTypewriter()` uses recursive `setTimeout` calls to add/delete 
+     characters in the input's `placeholder` attribute. On `focus` (or if the 
+     input has text), it pauses immediately, and resumes on `blur` if empty.
+
+Q10. What array methods did you use most in `data.js` and `app.js`, and why?
+Ans: - `.filter()` to filter suites by status, search text, or urgency.
+     - `.map()` + `.join('')` to transform room/staff arrays into HTML strings.
+     - `.sort()` to order checkouts by urgency rank (critical -> high -> low).
+     - `.find()` and `.some()` to look up a room by ID or match search fields.
+
+================================================================================
+END OF PROJECT EXPLANATION
+================================================================================

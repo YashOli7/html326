@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions &amp; Craftsperson Care — KOMOREBI RIDGE.</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<!-- Viva: Sets page title, responsive viewport, and links the shared CSS design system and fonts.
+     Prepares the document for logging and resolving suite maintenance conditions. -->
+<body>
+
+  <aside class="editorial-top-ticker">
+    <div class="ticker-left"><span class="ticker-dot"></span><span>KOMOREBI RIDGE RYOKAN — ARCHITECTURAL PRESERVATION &amp; TIMBER RESTORATION</span></div>
+    <div class="ticker-right"><span>ON-CALL WOODCRAFTER: <strong>KENJI SATO (BATH &amp; TIMBER) ↗</strong></span><span>HAKONE WESTERN SLOPE</span></div>
+  </aside>
+  <!-- Viva: Top dark ticker highlighting architectural preservation and on-call woodcrafter Kenji Sato.
+       Maintains visual consistency across all five pages. -->
+
+  <header class="editorial-header">
+    <div class="editorial-nav-container">
+      <a href="index.html" class="brand-wordmark-group"><span class="brand-title-serif">KOMOREBI<span class="brand-dot">.</span></span><span class="brand-kanji-sub">HILLSIDE SANCTUARY</span></a>
+      <nav>
+        <ul class="editorial-nav-links">
+          <li><a href="index.html">Register</a></li>
+          <li><a href="checkouts.html">Turnarounds</a></li>
+          <li><a href="assignments.html">Attendants</a></li>
+          <li><a href="inspections.html">Audits</a></li>
+          <li class="active"><a href="maintenance.html">Conditions</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-nav-right">
+        <span class="nav-heart-count"><span id="ready-rooms-pill" style="font-weight:600;color:var(--status-ready);">7 / 12 Ready</span></span>
+        <a href="index.html" class="nav-text-link"><span>Main Register ↗</span></a>
+        <button class="btn-editorial-enter btn-reset-store" title="Restore Morning Seed Data"><span>Reset Register ↗</span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Viva: Sticky navigation bar marking Conditions as active and showing the live Ready-Room counter.
+       Updates immediately when maintenance issues block or unblock suites. -->
+
+  <section class="editorial-meta-strip">
+    <div class="meta-strip-inner"><span>FACILITIES LOG NO. 04 / 2026</span><span>ONSEN TIMBER RESTORATION, SHOJI CARE &amp; ARCHITECTURAL DEFECTS</span></div>
+  </section>
+  <!-- Viva: Editorial metadata strip labeling this view as Facilities Log No. 04 / 2026.
+       Separates navigation from the maintenance log and work-order form. -->
+
+  <div class="ghibli-backdrop-container" aria-hidden="true"><div class="ghibli-sky"></div></div>
+  <canvas id="sakura-canvas" class="sakura-backdrop-canvas"></canvas>
+  <canvas id="sakura-cursor-canvas" class="sakura-cursor-canvas"></canvas>
+  <!-- Viva: Renders the subtle painterly sky, ambient falling sakura petals, and foreground cursor trail.
+       Uses pointer-events: none so form inputs and buttons remain fully interactive. -->
+
+  <main style="max-width:1440px;margin:40px auto 60px;padding:0 36px;">
+    <div style="margin-bottom:36px;border-bottom:1px solid var(--border-dark);padding-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="editorial-eyebrow"><span class="eyebrow-line"></span><span>FACILITY CONDITIONS &amp; CRAFTSPERSON WORK ORDERS</span></div>
+        <h1 style="font-family:var(--font-serif);font-size:3.2rem;font-weight:600;line-height:1.1;margin-top:8px;">Preserving the <em>craft of the inn.</em></h1>
+        <p style="font-size:1rem;color:var(--ink-secondary);max-width:580px;margin-top:8px;">Log physical defects, manage Hinoki onsen timber drainage, restore mulberry paper shoji lattices, and track craftsperson resolutions.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);text-align:right;">
+        <div>ACTIVE ISSUES: <strong>1 CRITICAL HOLD</strong></div>
+        <div style="margin-top:4px;">RESOLVED TODAY: <strong>2 CONDITIONS</strong></div>
+      </div>
+    </div>
+    <!-- Viva: Editorial header summarizing facility preservation duties and current issue counts.
+         Frames the two-column work-order log and defect submission form below. -->
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:36px;">
+      <section>
+        <div style="border-bottom:1px solid var(--border-dark);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;">
+          <h3 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:600;">Active &amp; Historic Work Orders</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);text-transform:uppercase;">Resolving Unblocks Room</span>
+        </div>
+        <div id="maintenance-issues-list" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </section>
+      <!-- Viva: Left column container (#maintenance-issues-list) populated dynamically with active and resolved work orders.
+           Each open issue includes a Mark Repaired & Release Suite button wired to store.resolveMaintenance(). -->
+
+      <section style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;padding:26px;align-self:flex-start;">
+        <div style="border-bottom:1px solid var(--border-dark);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;">
+          <h3 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:600;">Report Room Condition</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-bronze);text-transform:uppercase;font-weight:600;">Work Order</span>
+        </div>
+        <form id="report-maintenance-form">
+          <div class="form-group"><label class="form-label" for="maint-room-select">Suite Location</label><select id="maint-room-select" class="form-control" required></select></div>
+          <div class="form-group"><label class="form-label" for="maint-title-input">Defect Title</label><input type="text" id="maint-title-input" class="form-control" placeholder="e.g. Hinoki tub drainage slow" required></div>
+          <div class="form-group">
+            <label class="form-label" for="maint-category-select">Trade Category</label>
+            <select id="maint-category-select" class="form-control">
+              <option value="Plumbing & Hot Spring">Plumbing &amp; Hot Spring Onsen</option>
+              <option value="Woodwork & Shoji">Woodwork, Joinery &amp; Shoji Screens</option>
+              <option value="Tatami & Flooring">Tatami Mats &amp; Rush Grass Care</option>
+              <option value="Electrical & Lighting">Lanterns &amp; Electrical</option>
+              <option value="HVAC & Ventilation">Ventilation &amp; Mountain Heating</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="maint-severity-select">Severity Level</label>
+            <select id="maint-severity-select" class="form-control">
+              <option value="critical">Critical (Blocks Room Allocation)</option>
+              <option value="medium">Medium (Repair Before Check-in)</option>
+              <option value="low">Low (Cosmetic / Routine Upkeep)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="maint-desc-input">Detailed Observation</label><textarea id="maint-desc-input" class="form-control" rows="3" placeholder="Describe the physical condition observed by housekeeping staff..." required></textarea></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <input type="checkbox" id="maint-block-checkbox" checked style="accent-color:var(--ink-primary);width:16px;height:16px;">
+            <label for="maint-block-checkbox" style="font-size:0.84rem;font-weight:500;color:var(--ink-secondary);cursor:pointer;">Immediately block room status to 'Maintenance Hold'</label>
+          </div>
+          <button type="submit" class="btn-solid-dark" style="width:100%;justify-content:center;"><span>Log Condition &amp; Dispatch Artisan ↗</span></button>
+        </form>
+      </section>
+      <!-- Viva: Right column form (#report-maintenance-form) for logging new suite defects and trade categories.
+           Optionally places the selected suite into Maintenance Hold immediately upon submission. -->
+    </div>
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div><span>KOMOREBI RIDGE RYOKAN</span> — <span>HAKONE WESTERN SLOPE, KANAGAWA</span></div>
+      <div><span>AN INDEPENDENT REGISTER OF INNKEEPING &amp; TATAMI CARE</span></div>
+      <div><span>ISSUE NO. 04 / 2026</span></div>
+    </div>
+  </footer>
+  <!-- Viva: Shared editorial footer providing inn branding and issue number consistency.
+       Matches the footer across all five pages. -->
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Viva: Loads the data store, glass effects, sakura animations, and application controller.
+       Automatically populates the room dropdown and defect list when the page loads. -->
+</body>
+</html>

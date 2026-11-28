@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quality Audits &amp; Certification — KOMOREBI RIDGE.</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<!-- Viva: Configures metadata and links the editorial CSS and Google Fonts for the supervisor audit page.
+     Ensures identical typography and layout tokens as the main dashboard. -->
+<body>
+
+  <aside class="editorial-top-ticker">
+    <div class="ticker-left"><span class="ticker-dot"></span><span>KOMOREBI RIDGE RYOKAN — SUPERVISOR AUDIT QUEUE &amp; QUALITY CERTIFICATION</span></div>
+    <div class="ticker-right"><span>AUDIT STANDARD: <strong>WHITE-GLOVE WELCOME PROTOCOL ↗</strong></span><span>HAKONE WESTERN SLOPE</span></div>
+  </aside>
+  <!-- Viva: Top ticker strip identifying the Supervisor Audit Queue and White-Glove Welcome Protocol standard.
+       Provides persistent brand framing at the top of the screen. -->
+
+  <header class="editorial-header">
+    <div class="editorial-nav-container">
+      <a href="index.html" class="brand-wordmark-group"><span class="brand-title-serif">KOMOREBI<span class="brand-dot">.</span></span><span class="brand-kanji-sub">HILLSIDE SANCTUARY</span></a>
+      <nav>
+        <ul class="editorial-nav-links">
+          <li><a href="index.html">Register</a></li>
+          <li><a href="checkouts.html">Turnarounds</a></li>
+          <li><a href="assignments.html">Attendants</a></li>
+          <li class="active"><a href="inspections.html">Audits</a></li>
+          <li><a href="maintenance.html">Conditions</a></li>
+        </ul>
+      </nav>
+      <div class="editorial-nav-right">
+        <span class="nav-heart-count"><span id="ready-rooms-pill" style="font-weight:600;color:var(--status-ready);">7 / 12 Ready</span></span>
+        <a href="index.html" class="nav-text-link"><span>Main Register ↗</span></a>
+        <button class="btn-editorial-enter btn-reset-store" title="Restore Morning Seed Data"><span>Reset Register ↗</span></button>
+      </div>
+    </div>
+  </header>
+  <!-- Viva: Sticky navigation bar marking Audits as active and syncing the live Ready-Room counter pill.
+       Updates immediately whenever a supervisor approves or rejects a suite below. -->
+
+  <section class="editorial-meta-strip">
+    <div class="meta-strip-inner"><span>QUALITY AUDIT NO. 04 / 2026</span><span>WHITE-GLOVE INSPECTION &amp; GUEST RELEASE PROTOCOL</span></div>
+  </section>
+  <!-- Viva: Editorial metadata strip labeling this view as Quality Audit No. 04 / 2026.
+       Separates navigation controls from the main inspection workspace. -->
+
+  <div class="ghibli-backdrop-container" aria-hidden="true"><div class="ghibli-sky"></div></div>
+  <canvas id="sakura-canvas" class="sakura-backdrop-canvas"></canvas>
+  <canvas id="sakura-cursor-canvas" class="sakura-cursor-canvas"></canvas>
+  <!-- Viva: Background sky layer, ambient falling sakura petals canvas, and top-layer cursor trail canvas.
+       Maintains the serene Ryokan atmosphere without interfering with audit interactions. -->
+
+  <main style="max-width:1440px;margin:40px auto 60px;padding:0 36px;">
+    <div style="margin-bottom:36px;border-bottom:1px solid var(--border-dark);padding-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="editorial-eyebrow"><span class="eyebrow-line"></span><span>SUPERVISOR WHITE-GLOVE AUDITS</span></div>
+        <h1 style="font-family:var(--font-serif);font-size:3.2rem;font-weight:600;line-height:1.1;margin-top:8px;">The final threshold of <em>readiness.</em></h1>
+        <p style="font-size:1rem;color:var(--ink-secondary);max-width:580px;margin-top:8px;">Every tatami seam, cypress bath brim, ceremonial tea canister, and pressed yukata is audited before a suite is released for guest arrival.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);text-align:right;">
+        <div>LEAD INSPECTOR: <strong>REN OGATA</strong></div>
+        <div style="margin-top:4px;">STANDARDS: <strong>6-POINT RYOKAN PROTOCOL</strong></div>
+      </div>
+    </div>
+    <!-- Viva: Editorial header describing the white-glove inspection standard led by Ren Ogata.
+         Sets clear context above the pending audit queue and checklist workspace. -->
+
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:36px;">
+      <section style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;padding:24px;height:fit-content;">
+        <div style="border-bottom:1px solid var(--border-dark);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;">
+          <h3 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:600;">Pending Audits</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);text-transform:uppercase;">Select Suite</span>
+        </div>
+        <div id="inspection-rooms-queue" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+      <section style="background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:4px;padding:28px;" id="inspection-audit-workspace"></section>
+    </div>
+    <!-- Viva: Two-column audit workspace with selectable pending rooms on the left (#inspection-rooms-queue).
+         The right panel (#inspection-audit-workspace) renders the 6-point checklist and Approve/Reject actions. -->
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div><span>KOMOREBI RIDGE RYOKAN</span> — <span>HAKONE WESTERN SLOPE, KANAGAWA</span></div>
+      <div><span>AN INDEPENDENT REGISTER OF INNKEEPING &amp; TATAMI CARE</span></div>
+      <div><span>ISSUE NO. 04 / 2026</span></div>
+    </div>
+  </footer>
+  <!-- Viva: Consistent editorial footer closing the document layout.
+       Matches all other pages in the Ryokan coordination system. -->
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Viva: Loads the state store, visual effects, sakura canvas, and application controller.
+       Automatically initializes the supervisor audit queue upon DOM ready. -->
+</body>
+</html>
